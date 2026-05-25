@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mình xin lỗi nhé...</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Thay đổi màu nền sang tone Xanh Mint - Xanh Dương dịu mát */
+            background: linear-gradient(135deg, #e0f2fe, #dcfce7);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+            padding: 15px;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 400px;
+            animation: fadeIn 1.2s ease-in-out;
+            z-index: 10;
+        }
+
+        h1 {
+            /* Thay đổi màu chữ tiêu đề sang màu xanh Teal đậm để hợp với nền */
+            color: #0369a1;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            word-wrap: break-word;
+        }
+
+        p {
+            color: #334155;
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            word-wrap: break-word;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.3s ease;
+            touch-action: manipulation;
+        }
+
+        .btn-accept {
+            /* Thay đổi màu nút bấm chấp nhận sang màu xanh dương nổi bật */
+            background-color: #0284c7;
+            color: white;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn-accept:active {
+            transform: scale(0.95);
+        }
+
+        .btn-decline {
+            background-color: #64748b;
+            color: white;
+            position: static; 
+            z-index: 999;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="title">Gửi Bạn... 🥺</h1>
+        <p id="message">
+            Mình biết mình đã sai rồi và làm bạn buồn nhiều. 
+            Đừng giận mình nữa nhé? Mình hứa sẽ không tái phạm đâu. 
+            Tha lỗi cho mình nha! 🍃
+        </p>
+        <div class="btn-group" id="btnGroup">
+            <button class="btn-accept" onclick="accepted()">Hết giận rồi</button>
+            <button class="btn-decline" id="noBtn" onmouseover="moveButton()" onclick="moveButton()">Không nha</button>
+        </div>
+    </div>
+
+    <script>
+        function accepted() {
+            document.getElementById('title').innerText = "Cảm ơn bạn nhiều lắm! 🥰";
+            document.getElementById('message').innerText = "Biết là bạn sẽ tha thứ cho mình mà. Từ giờ mình sẽ không làm bạn buồn nữa đâu!";
+            document.getElementById('noBtn').style.display = 'none';
+        }
+
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            noBtn.style.position = 'absolute';
+            
+            const padding = 20;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+    </script>
+
+</body>
+</html>
